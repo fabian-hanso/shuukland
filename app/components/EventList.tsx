@@ -27,7 +27,7 @@ export function EventList({ events }: { events: EventItem[] }) {
             key={`${ev.date}-${ev.title}`}
             className="group relative grid grid-cols-[4.5rem_1fr] items-center gap-x-4 gap-y-3 border-b border-line py-6 transition-colors hover:bg-coal md:grid-cols-[9rem_1fr_auto] md:px-4"
           >
-            <time dateTime={ev.date} className="flex flex-col">
+            <time dateTime={ev.date} className="row-span-2 flex flex-col md:row-span-1">
               <span className="font-display text-6xl font-bold leading-[0.8] md:text-7xl">{p.day}</span>
               <span className="mt-1 font-mono text-[0.65rem] uppercase leading-snug tracking-[0.15em] text-mute md:text-xs">
                 {p.weekday} · {p.month}<br />{p.year}
@@ -46,7 +46,7 @@ export function EventList({ events }: { events: EventItem[] }) {
               </p>
             </div>
 
-            <div className="col-span-2 md:col-span-1">
+            <div className="col-start-2 md:col-start-auto">
               {ev.soldOut ? (
                 <span className="inline-block rounded-full border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-mute line-through">
                   Sold out
