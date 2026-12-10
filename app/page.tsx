@@ -16,7 +16,9 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative -mt-(--header-h) flex min-h-dvh flex-col overflow-hidden pt-(--header-h)">
+      {/* min-h-svh statt dvh: bleibt beim Ein-/Ausklappen der Safari-Leiste gleich hoch,
+          sonst springt alles darunter (z. B. der pinke Streifen) beim Scrollen. */}
+      <section className="relative -mt-(--header-h) flex min-h-svh flex-col overflow-hidden pt-(--header-h)">
         <HeroBackground
           youtubeId={site.heroVideo.youtubeId}
           start={site.heroVideo.start}
@@ -83,10 +85,14 @@ export default function Home() {
       </section>
 
       {/* TICKER */}
-      <Marquee
-        items={["Techno", "Events", "Shuukland Records", "Recording", "Stuttgart", "Rave"]}
-        className="-rotate-1 border-y border-ink bg-shuuk py-4 font-display text-4xl font-bold uppercase leading-none text-ink md:text-6xl"
-      />
+      {/* Rahmen schneidet die Ecken des gedrehten Streifens seitlich ab – sonst ist die Seite
+          minimal breiter als der Bildschirm und lässt sich auf dem Handy seitlich verschieben. */}
+      <div className="overflow-x-clip py-2">
+        <Marquee
+          items={["Techno", "Events", "Shuukland Records", "Recording", "Stuttgart", "Rave"]}
+          className="-rotate-1 border-y border-ink bg-shuuk py-4 font-display text-4xl font-bold uppercase leading-none text-ink md:text-6xl"
+        />
+      </div>
 
       {/* EVENTS */}
       <section id="events" className="scroll-mt-(--header-h) py-24 md:py-36">

@@ -43,9 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="de"
       className={`${geistSans.variable} ${geistMono.variable} ${teko.variable} antialiased`}
     >
-      <body className="grain flex min-h-dvh flex-col font-sans">
+      <body className="grain flex min-h-svh flex-col font-sans">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>

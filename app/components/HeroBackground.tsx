@@ -78,7 +78,7 @@ export function HeroBackground({ youtubeId, start = 0, poster, consentRequired }
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setTimeout(() => setVisible(true), 1800)}
             // 16:9 so skalieren, dass der Bereich immer gefüllt ist; Überstand versteckt YouTube-Einblendungen
-            className={`absolute left-1/2 top-1/2 h-[max(56.25vw,100%)] w-[max(100vw,177.78dvh)] -translate-x-1/2 -translate-y-1/2 scale-[1.25] border-0 transition-opacity duration-1000 motion-reduce:hidden ${visible ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-1/2 top-1/2 h-[max(56.25vw,100%)] w-[max(100vw,177.78svh)] -translate-x-1/2 -translate-y-1/2 scale-[1.25] border-0 transition-opacity duration-1000 motion-reduce:hidden ${visible ? "opacity-100" : "opacity-0"}`}
           />
         )}
         {/* Abdunkeln, damit Logo und Text lesbar bleiben */}
