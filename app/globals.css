@@ -72,10 +72,16 @@ button:not(:disabled),
   color: var(--color-ink);
 }
 
-/* Filmkorn-Overlay */
+/* Filmkorn-Overlay.
+   Bewusst `absolute` über die ganze Seite statt `fixed`: iOS Safari 26 färbt Statusleiste und
+   Toolbar anhand fixierter Elemente am Bildschirmrand. Ein fast transparentes fixed-Overlay
+   ganz oben führt dazu, dass dort der Seiteninhalt durchscheint. */
+.grain {
+  position: relative;
+}
 .grain::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 60;
