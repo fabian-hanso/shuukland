@@ -47,6 +47,13 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  /* Auch beim Gummiband-Scrollen in iOS dunkel bleiben */
+  background: var(--color-ink);
+}
+
+:root {
+  /* Header-Höhe inkl. Statusleiste/Notch (viewport-fit=cover) */
+  --header-h: calc(4rem + env(safe-area-inset-top));
 }
 
 body {

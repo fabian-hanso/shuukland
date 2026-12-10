@@ -15,7 +15,7 @@ export default function ArtistsPage() {
     <>
       <section className="px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
         <div className="mx-auto max-w-7xl">
-          <SectionLabel no="—">Shuukland Records</SectionLabel>
+          <SectionLabel>Shuukland Records</SectionLabel>
           <div className="flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
             <h1 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
               The
@@ -43,7 +43,7 @@ export default function ArtistsPage() {
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink from-5% via-ink/70 via-35% to-transparent to-65%" />
                   <span className="absolute left-5 top-5 font-mono text-xs text-bone/70">
                     {String(i + 1).padStart(2, "0")}
                   </span>

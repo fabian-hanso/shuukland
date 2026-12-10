@@ -23,6 +23,7 @@ export function Header() {
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
+    root.style.overscrollBehavior = "none";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const mq = window.matchMedia("(min-width: 768px)");
     const onMq = () => mq.matches && setOpen(false);
@@ -30,6 +31,7 @@ export function Header() {
     mq.addEventListener("change", onMq);
     return () => {
       root.style.overflow = prev;
+      root.style.overscrollBehavior = "";
       window.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
     };
@@ -39,11 +41,12 @@ export function Header() {
     <header
       // Die Navbar selbst wächst beim Öffnen auf Bildschirmhöhe (nur mobil). Beim Schließen
       // blenden erst die Menüpunkte aus, dann fährt sie zusammen (delay).
-      className={`fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-line/80 backdrop-blur-xl backdrop-saturate-150 transition-[height,background-color] duration-500 ease-[cubic-bezier(0.65,0,0.25,1)] md:h-16 ${
-        open ? "h-dvh bg-ink/80 delay-0" : "h-16 bg-ink/70 delay-150"
+      className={`fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-line/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 transition-[height,background-color] duration-500 ease-[cubic-bezier(0.65,0,0.25,1)] md:h-(--header-h) ${
+        // offen: lvh statt dvh, damit die Fläche auch hinter Safaris Toolbars reicht
+        open ? "h-lvh bg-ink/80 delay-0" : "h-(--header-h) bg-ink/70 delay-150"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] md:pl-[max(2rem,env(safe-area-inset-left))] md:pr-[max(2rem,env(safe-area-inset-right))]">
         <Link href="/" onClick={() => setOpen(false)} className="transition-opacity hover:opacity-80">
           <Image
             src="/shuukland-logo.png"
@@ -101,7 +104,7 @@ export function Header() {
         aria-label="Mobile Navigation"
         inert={!open}
         // Feste Höhe: der Inhalt steht still und wird von der wachsenden Navbar freigelegt
-        className="flex h-[calc(100dvh-4rem)] flex-col px-5 pb-10 pt-8 md:hidden"
+        className="flex h-[calc(100dvh-var(--header-h))] flex-col px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-8 md:hidden"
       >
         <ul className="flex flex-1 flex-col justify-center">
           {nav.map((item, i) => (

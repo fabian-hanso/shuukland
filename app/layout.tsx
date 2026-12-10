@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -22,6 +22,14 @@ const teko = localFont({
     { prop: "line-gap-override", value: "0%" },
   ],
 });
+
+// viewport-fit=cover: Die Seite nutzt den ganzen Bildschirm inkl. Statusleiste. Der Header
+// füllt den Bereich oben selbst (safe-area-inset-top), damit dort kein Content durchscheint.
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#070707",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   title: {

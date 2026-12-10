@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-dvh flex-col overflow-hidden pt-16">
+      <section className="relative flex min-h-dvh flex-col overflow-hidden pt-(--header-h)">
         <HeroBackground
           youtubeId={site.heroVideo.youtubeId}
           start={site.heroVideo.start}
@@ -89,7 +89,7 @@ export default function Home() {
       />
 
       {/* EVENTS */}
-      <section id="events" className="scroll-mt-16 py-24 md:py-36">
+      <section id="events" className="scroll-mt-(--header-h) py-24 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
             <div>
@@ -124,7 +124,7 @@ export default function Home() {
       </section>
 
       {/* RECORDS */}
-      <section id="records" className="scroll-mt-16 border-t border-line bg-bone py-24 text-ink md:py-36">
+      <section id="records" className="scroll-mt-(--header-h) border-t border-line bg-bone py-24 text-ink md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-baseline-last">
             <div>
@@ -190,7 +190,7 @@ export default function Home() {
       </section>
 
       {/* STUDIO */}
-      <section id="studio" className="scroll-mt-16 border-t border-line py-24 md:py-36">
+      <section id="studio" className="scroll-mt-(--header-h) border-t border-line py-24 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionLabel no="03">Recording</SectionLabel>
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
@@ -253,7 +253,7 @@ export default function Home() {
       </section>
 
       {/* KONTAKT */}
-      <section id="kontakt" className="scroll-mt-16 border-t border-line bg-coal py-24 md:py-36">
+      <section id="kontakt" className="scroll-mt-(--header-h) border-t border-line bg-coal py-24 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-2">
           <div>
             <SectionLabel no="04">Kontakt</SectionLabel>

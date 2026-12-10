@@ -3,7 +3,7 @@ export function SectionLabel({
   children,
   tone = "dark",
 }: {
-  no: string;
+  no?: string;
   children: React.ReactNode;
   tone?: "dark" | "light";
 }) {
@@ -13,8 +13,12 @@ export function SectionLabel({
         tone === "dark" ? "text-mute" : "text-ink/50"
       }`}
     >
-      <span className="text-shuuk">{no}</span>
-      <span className={`h-px w-10 ${tone === "dark" ? "bg-line" : "bg-ink/20"}`} />
+      {no && (
+        <>
+          <span className="text-shuuk">{no}</span>
+          <span className={`h-px w-10 ${tone === "dark" ? "bg-line" : "bg-ink/20"}`} />
+        </>
+      )}
       {children}
     </p>
   );
