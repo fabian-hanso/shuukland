@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Arrow } from "../components/Arrow";
 import { InstagramIcon, SpotifyIcon } from "../components/Icons";
 import { SectionLabel } from "../components/SectionLabel";
-import { artists, releasesFor, site } from "../lib/content";
+import { artists, releasesFor } from "../lib/content";
 import { delay, reveal } from "../lib/reveal";
 
 export const metadata: Metadata = {
@@ -120,14 +121,14 @@ export default function ArtistsPage() {
           </h2>
           <div className="max-w-sm" {...reveal(120)}>
             <p className="text-lg text-ink/80">
-              Wir suchen neue Stimmen. Schick uns deine Demo an {site.email}.
+              Wir suchen neue Stimmen. Schick uns deine Demo, ein Link zum Track reicht.
             </p>
-            <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent("Demo für Shuukland Records")}`}
+            <Link
+              href="/demo"
               className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-bone transition-colors hover:bg-bone hover:text-ink"
             >
               Demo einreichen <Arrow dir="right" className="text-base" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

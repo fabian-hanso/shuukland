@@ -1,7 +1,8 @@
 "use client";
 
-import { Arrow } from "./Arrow";
 import { useState } from "react";
+import { Arrow } from "./Arrow";
+import { formCard, formField, formLabel, formSubmit } from "./formStyles";
 
 const topics = ["Studio-Session", "Mixing / Mastering", "Booking", "Event-Kooperation", "Sonstiges"];
 
@@ -19,13 +20,10 @@ export function ContactForm({ email }: { email: string }) {
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   }
 
-  const field =
-    "w-full border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-mute/60 focus:border-shuuk";
-
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-8">
+    <form onSubmit={onSubmit} className={`flex flex-col gap-6 ${formCard}`}>
       <fieldset>
-        <legend className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-mute">Worum geht&apos;s?</legend>
+        <legend className={formLabel}>Worum geht&apos;s?</legend>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => (
             <label key={t} className="cursor-pointer">
@@ -46,28 +44,28 @@ export function ContactForm({ email }: { email: string }) {
       </fieldset>
 
       <label className="block">
-        <span className="sr-only">Name</span>
-        <input name="name" required placeholder="Dein Name" className={field} autoComplete="name" />
+        <span className={formLabel}>Name *</span>
+        <input name="name" required placeholder="Wie heißt du?" className={formField} autoComplete="name" />
       </label>
 
       <label className="block">
-        <span className="sr-only">Nachricht</span>
+        <span className={formLabel}>Nachricht *</span>
         <textarea
           name="message"
           required
-          rows={4}
+          rows={5}
           placeholder="Erzähl uns von deinem Projekt …"
-          className={`${field} resize-none`}
+          className={`${formField} resize-none`}
         />
       </label>
 
-      <button
-        type="submit"
-        className="group inline-flex items-center justify-between gap-4 self-start rounded-full bg-bone px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-ink transition-colors hover:bg-shuuk"
-      >
-        Anfrage senden
-        <Arrow dir="right" className="text-base transition-transform group-hover:translate-x-1" />
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <button type="submit" className={formSubmit}>
+          Anfrage senden
+          <Arrow dir="right" className="text-base transition-transform group-hover:translate-x-1" />
+        </button>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-mute">* Pflichtfeld</p>
+      </div>
     </form>
   );
 }

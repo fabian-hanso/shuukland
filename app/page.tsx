@@ -151,12 +151,12 @@ export default function Home() {
                 funktioniert, und suchen immer nach neuen Stimmen.
               </p>
               <div className="mt-8 flex flex-wrap items-baseline gap-4">
-                <a
-                  href={`mailto:${site.email}?subject=${encodeURIComponent("Demo für Shuukland Records")}`}
+                <Link
+                  href="/demo"
                   className="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-bone transition-colors hover:bg-shuuk hover:text-ink"
                 >
                   Demo einreichen <Arrow dir="right" className="text-base" />
-                </a>
+                </Link>
                 <span className="font-mono text-xs text-ink/50">{site.email}</span>
               </div>
             </div>
