@@ -139,7 +139,7 @@ export function Header() {
               href={site.tickets}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-shuuk px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink transition-transform hover:-translate-y-0.5"
+              className="rounded-full bg-shuuk px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink transition-colors duration-300 hover:bg-bone"
             >
               Tickets
             </a>
@@ -211,7 +211,7 @@ export function Header() {
               href={site.tickets}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-shuuk px-7 py-4 font-display text-2xl font-bold uppercase leading-none text-ink"
+              className="inline-flex items-center gap-2 rounded-full bg-shuuk px-7 py-4 font-display text-2xl font-bold uppercase leading-none text-ink transition-colors duration-300 hover:bg-bone"
             >
               Tickets <Arrow className="text-lg" />
             </a>
