@@ -9,14 +9,11 @@ export const site = {
   instagramHandle: "@shuukland",
   shop: "https://www.leshuuk.de/",
   live: "https://live.shuukland.de",
-  // Hintergrund im Hero: offizielles Video "Nur Für Dich feat. Kontra K" vom YouTube-Kanal von le Shuuk.
-  // consentRequired: false = Video startet sofort (YouTube/Google wird beim Seitenaufruf geladen;
-  // muss in der Datenschutzerklärung stehen). true = Zwei-Klick-Lösung mit Button "Video an".
+  // Hintergrund im Hero: 25-Sekunden-Ausschnitt (0:59–1:24, ohne Ton) aus dem offiziellen Video
+  // "Nur Für Dich feat. Kontra K" von le Shuuk, selbst gehostet. Poster = erstes Bild des Ausschnitts.
   heroVideo: {
-    youtubeId: "imX_GI2QNJM",
-    start: 0,
+    src: "/video/hero.mp4",
     poster: "/video/hero-poster.jpg",
-    consentRequired: false,
   },
   // Spotify-Profil von le Shuuk; durch eine Label-Playlist ersetzen, falls es eine gibt
   spotify: "https://open.spotify.com/artist/7bH17jyjkwMPMh9AS8EH0u",

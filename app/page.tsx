@@ -21,12 +21,7 @@ export default function Home() {
       {/* min-h-svh statt dvh: bleibt beim Ein-/Ausklappen der Safari-Leiste gleich hoch,
           sonst springt alles darunter (z. B. der pinke Streifen) beim Scrollen. */}
       <section className="relative -mt-(--header-h) flex min-h-svh flex-col overflow-hidden pt-(--header-h)">
-        <HeroBackground
-          youtubeId={site.heroVideo.youtubeId}
-          start={site.heroVideo.start}
-          poster={site.heroVideo.poster}
-          consentRequired={site.heroVideo.consentRequired}
-        />
+        <HeroBackground src={site.heroVideo.src} poster={site.heroVideo.poster} />
 
         {/* Hintergrund: Raster + Glow */}
         <div
