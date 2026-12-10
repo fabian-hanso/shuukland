@@ -52,8 +52,8 @@ html {
 }
 
 :root {
-  /* Header-Höhe inkl. Statusleiste/Notch (viewport-fit=cover) */
-  --header-h: calc(4rem + env(safe-area-inset-top));
+  /* Höhe des (sticky) Headers – für Hero-Überlappung und Sprungziele */
+  --header-h: 4rem;
 }
 
 body {

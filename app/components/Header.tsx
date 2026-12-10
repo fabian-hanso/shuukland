@@ -1,10 +1,10 @@
 "use client";
 
-import { Arrow } from "./Arrow";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "../lib/content";
+import { Arrow } from "./Arrow";
 
 const nav = [
   { href: "/#events", label: "Events" },
@@ -14,8 +14,49 @@ const nav = [
   { href: "/#kontakt", label: "Kontakt" },
 ];
 
+const EASE = "cubic-bezier(0.65,0,0.25,1)";
+
+function Logo({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href="/" onClick={onClick} className="transition-opacity hover:opacity-80">
+      <Image src="/shuukland-logo.png" alt="Shuukland Records" width={994} height={311} loading="eager" className="h-8 w-auto" />
+    </Link>
+  );
+}
+
+function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      className="group relative -mr-2 h-11 w-11 cursor-pointer md:hidden"
+      aria-label={open ? "Menü schließen" : "Menü öffnen"}
+      aria-expanded={open}
+      aria-controls="mobile-nav"
+      onClick={onClick}
+    >
+      <span
+        className={`absolute left-2.5 right-2.5 top-[17px] h-0.5 bg-bone transition-transform duration-300 group-hover:bg-shuuk ${
+          open ? "translate-y-[4px] rotate-45" : ""
+        }`}
+      />
+      <span
+        className={`absolute left-2.5 right-2.5 top-[25px] h-0.5 bg-bone transition-transform duration-300 group-hover:bg-shuuk ${
+          open ? "-translate-y-[4px] -rotate-45" : ""
+        }`}
+      />
+    </button>
+  );
+}
+
+// Aufbau wie in den anderen Projekten, das auf iOS Safari sauber funktioniert:
+// - Header ist `sticky` (im Fluss), nicht `fixed`
+// - Das mobile Menü ist eine eigene, deckende Ebene `fixed inset-0` neben dem Header
+//   (innerhalb des Headers würde backdrop-blur `fixed` auf die Header-Höhe begrenzen).
+// Der "wachsende Navbar"-Effekt entsteht per clip-path: Die Ebene hat oben dieselbe Leiste
+// wie der Header und wird von Header-Höhe auf Vollbild aufgezogen.
 export function Header() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   // Bei offenem Menü: Seite nicht scrollen, Escape schließt, ab Tablet-Breite automatisch zu
   useEffect(() => {
@@ -23,7 +64,6 @@ export function Header() {
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
-    root.style.overscrollBehavior = "none";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const mq = window.matchMedia("(min-width: 768px)");
     const onMq = () => mq.matches && setOpen(false);
@@ -31,7 +71,6 @@ export function Header() {
     mq.addEventListener("change", onMq);
     return () => {
       root.style.overflow = prev;
-      root.style.overscrollBehavior = "";
       window.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
     };
@@ -39,28 +78,9 @@ export function Header() {
 
   return (
     <>
-      <header
-        // Die Navbar selbst wächst beim Öffnen auf Bildschirmhöhe (nur mobil). Beim Schließen
-        // blenden erst die Menüpunkte aus, dann fährt sie zusammen (delay).
-        //
-        // iOS Safari 26 färbt Statusleiste/Toolbar mit der Hintergrundfarbe fixierter Elemente am
-        // Bildschirmrand – aber nur bei deckender Farbe. Auf Touch-Geräten ist der Header daher
-        // deckend; Glas-Optik nur bei Maus/Trackpad (pointer-fine).
-        className={`fixed inset-x-0 top-0 z-50 overflow-hidden border-b border-line/80 bg-ink pt-[env(safe-area-inset-top)] transition-[height] duration-500 ease-[cubic-bezier(0.65,0,0.25,1)] pointer-fine:bg-ink/70 pointer-fine:backdrop-blur-xl pointer-fine:backdrop-saturate-150 md:h-(--header-h) ${
-          open ? "h-lvh delay-0" : "h-(--header-h) delay-150"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] md:pl-[max(2rem,env(safe-area-inset-left))] md:pr-[max(2rem,env(safe-area-inset-right))]">
-          <Link href="/" onClick={() => setOpen(false)} className="transition-opacity hover:opacity-80">
-            <Image
-              src="/shuukland-logo.png"
-              alt="Shuukland Records"
-              width={994}
-              height={311}
-              loading="eager"
-              className="h-8 w-auto"
-            />
-          </Link>
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-ink/80 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
+          <Logo />
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
             {nav.map((item) => (
@@ -82,34 +102,34 @@ export function Header() {
             </a>
           </nav>
 
-          <button
-            type="button"
-            className="group relative -mr-2 h-11 w-11 cursor-pointer md:hidden"
-            aria-label={open ? "Menü schließen" : "Menü öffnen"}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span
-              className={`absolute left-2.5 right-2.5 top-[17px] h-0.5 bg-bone transition-transform duration-300 group-hover:bg-shuuk ${
-                open ? "translate-y-[4px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-2.5 right-2.5 top-[25px] h-0.5 bg-bone transition-transform duration-300 group-hover:bg-shuuk ${
-                open ? "-translate-y-[4px] -rotate-45" : ""
-              }`}
-            />
-          </button>
+          <MenuButton open={open} onClick={() => setOpen(true)} />
         </div>
-        {/* Mobiles Menü: steckt in der Navbar und wird freigelegt, wenn sie nach unten wächst */}
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile Navigation"
-          inert={!open}
-          // Feste Höhe: der Inhalt steht still und wird von der wachsenden Navbar freigelegt
-          className="flex h-[calc(100dvh-var(--header-h))] flex-col px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-8 md:hidden"
-        >
+      </header>
+
+      {/* Mobiles Menü: deckende Vollbild-Ebene, aufgezogen von der Header-Höhe nach unten */}
+      <div
+        id="mobile-nav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menü"
+        inert={!open}
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink md:hidden"
+        style={{
+          clipPath: open ? "inset(0 0 0 0)" : "inset(0 0 calc(100% - 4rem) 0)",
+          visibility: open ? "visible" : "hidden",
+          // Öffnen: sofort sichtbar, dann aufziehen. Schließen: erst Punkte ausblenden (150 ms),
+          // dann zuziehen, danach unsichtbar.
+          transition: open
+            ? `clip-path 500ms ${EASE}, visibility 0s`
+            : `clip-path 500ms ${EASE} 150ms, visibility 0s 650ms`,
+        }}
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line/80 px-5">
+          <Logo onClick={close} />
+          <MenuButton open={open} onClick={close} />
+        </div>
+
+        <nav aria-label="Mobile Navigation" className="flex flex-1 flex-col px-5 pb-10 pt-8">
           <ul className="flex flex-1 flex-col justify-center">
             {nav.map((item, i) => (
               <li
@@ -119,11 +139,7 @@ export function Header() {
                   open ? "translate-y-0 opacity-100 duration-500" : "-translate-y-3 opacity-0 duration-150"
                 }`}
               >
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-baseline justify-between py-4"
-                >
+                <Link href={item.href} onClick={close} className="group flex items-baseline justify-between py-4">
                   <span className="font-display text-7xl font-bold uppercase leading-none transition-colors group-hover:text-shuuk">
                     {item.label}
                   </span>
@@ -157,13 +173,7 @@ export function Header() {
             </a>
           </div>
         </nav>
-      </header>
-
-      {/* Deckender Streifen am unteren Rand, nur bei offenem Menü: Safari übernimmt seine Farbe
-          für die untere Toolbar, sodass dort kein Seiteninhalt durchscheint. Liegt unter dem Header. */}
-      {open && (
-        <div aria-hidden className="fixed inset-x-0 bottom-0 z-40 h-[calc(6rem+env(safe-area-inset-bottom))] bg-ink md:hidden" />
-      )}
+      </div>
     </>
   );
 }

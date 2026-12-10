@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function ArtistsPage() {
   return (
     <>
-      <section className="px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
-        <div className="mx-auto max-w-7xl">
+      <section className="pb-16 pt-20 md:pb-24 md:pt-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionLabel>Shuukland Records</SectionLabel>
           <div className="flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
             <h1 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
@@ -29,8 +29,8 @@ export default function ArtistsPage() {
         </div>
       </section>
 
-      <section className="border-t border-line px-5 py-16 md:px-8 md:py-24">
-        <ul className="mx-auto grid max-w-7xl gap-x-6 gap-y-16 md:grid-cols-2">
+      <section className="border-t border-line py-16 md:py-24">
+        <ul className="mx-auto grid max-w-7xl gap-x-6 gap-y-16 px-5 md:grid-cols-2 md:px-8">
           {artists.map((artist, i) => {
             const own = releasesFor(artist);
             return (
@@ -108,8 +108,8 @@ export default function ArtistsPage() {
         </ul>
       </section>
 
-      <section className="border-t border-line bg-shuuk px-5 py-20 text-ink md:px-8 md:py-28">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
+      <section className="border-t border-line bg-shuuk py-20 text-ink md:py-28">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-baseline-last md:justify-between md:px-8">
           <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl">
             Dein Name
             <br />

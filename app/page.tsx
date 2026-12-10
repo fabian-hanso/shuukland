@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-dvh flex-col overflow-hidden pt-(--header-h)">
+      <section className="relative -mt-(--header-h) flex min-h-dvh flex-col overflow-hidden pt-(--header-h)">
         <HeroBackground
           youtubeId={site.heroVideo.youtubeId}
           start={site.heroVideo.start}

@@ -23,10 +23,7 @@ const teko = localFont({
   ],
 });
 
-// viewport-fit=cover: Die Seite nutzt den ganzen Bildschirm inkl. Statusleiste. Der Header
-// füllt den Bereich oben selbst (safe-area-inset-top), damit dort kein Content durchscheint.
 export const viewport: Viewport = {
-  viewportFit: "cover",
   themeColor: "#070707",
   colorScheme: "dark",
 };
