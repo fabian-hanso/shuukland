@@ -50,7 +50,7 @@ function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
 
 // Aufbau wie in den anderen Projekten, das auf iOS Safari sauber funktioniert:
 // - Header ist `sticky` (im Fluss), nicht `fixed`
-// - Das mobile Menü ist eine eigene, deckende Ebene `fixed inset-0` neben dem Header
+// - Das mobile Menü ist eine eigene Glas-Ebene `fixed inset-0` neben dem Header
 //   (innerhalb des Headers würde backdrop-blur `fixed` auf die Header-Höhe begrenzen).
 // Der "wachsende Navbar"-Effekt entsteht per clip-path: Die Ebene hat oben dieselbe Leiste
 // wie der Header und wird von Header-Höhe auf Vollbild aufgezogen.
@@ -106,14 +106,14 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobiles Menü: deckende Vollbild-Ebene, aufgezogen von der Header-Höhe nach unten */}
+      {/* Mobiles Menü: Vollbild-Ebene im Glas-Look, aufgezogen von der Header-Höhe nach unten */}
       <div
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
         aria-label="Menü"
         inert={!open}
-        className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink md:hidden"
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ink/80 backdrop-blur-xl backdrop-saturate-150 md:hidden"
         style={{
           clipPath: open ? "inset(0 0 0 0)" : "inset(0 0 calc(100% - 4rem) 0)",
           visibility: open ? "visible" : "hidden",
