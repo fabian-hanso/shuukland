@@ -73,7 +73,7 @@ export default function Home() {
         {next && (
           <a
             href="#events"
-            className="relative flex items-center justify-center gap-3 border-t border-line bg-ink/60 px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] backdrop-blur transition-colors hover:text-shuuk"
+            className="relative hidden items-center justify-center gap-3 border-t border-line bg-ink/60 md:flex px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] backdrop-blur transition-colors hover:text-shuuk"
           >
             <span className="h-2 w-2 animate-pulse-dot rounded-full bg-shuuk" />
             Next up: {next.title} · {next.city}
