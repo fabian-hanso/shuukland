@@ -124,7 +124,7 @@ export function Header() {
             : `clip-path 500ms ${EASE} 150ms, visibility 0s 650ms`,
         }}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line/80 px-5">
+        <div className="box-content flex h-16 shrink-0 items-center justify-between border-b border-line/80 px-5">
           <Logo onClick={close} />
           <MenuButton open={open} onClick={close} />
         </div>
