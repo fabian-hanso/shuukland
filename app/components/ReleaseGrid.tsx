@@ -33,11 +33,14 @@ export function ReleaseGrid({ releases }: { releases: Release[] }) {
             ) : (
               <FallbackCover release={r} index={i} />
             )}
+            {/* Hover: pinkes Overlay, mittig der Play-Button */}
             {r.spotify && (
-              <span className="absolute bottom-3 right-3 flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-[#1ed760] text-ink opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                <svg viewBox="0 0 24 24" aria-hidden className="ml-0.5 h-5 w-5" fill="currentColor">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
+              <span className="absolute inset-0 flex items-center justify-center bg-shuuk/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="flex h-16 w-16 scale-90 items-center justify-center rounded-full bg-ink text-bone shadow-lg transition-transform duration-300 group-hover:scale-100 group-focus-visible:scale-100">
+                  <svg viewBox="0 0 24 24" aria-hidden className="ml-1 h-7 w-7" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
               </span>
             )}
           </div>
