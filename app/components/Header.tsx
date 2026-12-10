@@ -135,7 +135,7 @@ export function Header() {
               <li
                 key={item.href}
                 style={{ transitionDelay: open ? `${220 + i * 70}ms` : "0ms" }}
-                className={`border-b border-line transition-[opacity,transform] first:border-t ${
+                className={`border-b border-line transition-[opacity,transform] last:border-b-0 ${
                   open ? "translate-y-0 opacity-100 duration-500" : "-translate-y-3 opacity-0 duration-150"
                 }`}
               >
