@@ -1,0 +1,133 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Arrow } from "../components/Arrow";
+import { SpotifyIcon } from "../components/ReleaseGrid";
+import { SectionLabel } from "../components/SectionLabel";
+import { artists, releasesFor, site } from "../lib/content";
+
+export const metadata: Metadata = {
+  title: "Artists",
+  description: "Die Artists von Shuukland Records aus Stuttgart.",
+};
+
+export default function ArtistsPage() {
+  return (
+    <>
+      <section className="px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel no="—">Shuukland Records</SectionLabel>
+          <div className="flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
+            <h1 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
+              The
+              <br />
+              <span className="text-bone/25">Artists</span>
+            </h1>
+            <p className="max-w-sm text-mute">
+              Die Köpfe hinter den Releases auf Shuukland Records. Harte Kicks, große Hooks, volle Hallen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line px-5 py-16 md:px-8 md:py-24">
+        <ul className="mx-auto grid max-w-7xl gap-x-6 gap-y-16 md:grid-cols-2">
+          {artists.map((artist, i) => {
+            const own = releasesFor(artist);
+            return (
+              <li key={artist.slug} className="group">
+                <div className="relative aspect-[4/5] overflow-hidden bg-coal">
+                  <Image
+                    src={artist.image}
+                    alt={`Portrait von ${artist.name}`}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+                  <span className="absolute left-5 top-5 font-mono text-xs text-bone/70">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="absolute inset-x-5 bottom-5">
+                    <p className="font-mono text-xs uppercase tracking-[0.25em] text-shuuk">{artist.role}</p>
+                    <h2 className="mt-2 font-display text-7xl font-bold uppercase leading-[0.85] md:text-8xl">
+                      {artist.name}
+                    </h2>
+                  </div>
+                </div>
+
+                {own.length > 0 && (
+                  <div className="mt-6">
+                    <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-mute">
+                      Auf Shuukland Records
+                    </p>
+                    <ul className="border-t border-line">
+                      {own.map((r) => (
+                        <li key={r.title} className="border-b border-line">
+                          <a
+                            href={r.spotify}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-4 py-3 transition-colors hover:text-shuuk"
+                          >
+                            <span className="font-display text-2xl font-bold uppercase leading-none">{r.title}</span>
+                            <span className="flex shrink-0 items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-mute">
+                              {r.type} · {r.year} <Arrow />
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {artist.spotify && (
+                    <a
+                      href={artist.spotify}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-bone/40 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.15em] transition-colors hover:border-bone"
+                    >
+                      <SpotifyIcon className="h-4 w-4 text-[#1db954]" /> Spotify <Arrow />
+                    </a>
+                  )}
+                  {artist.instagram && (
+                    <a
+                      href={artist.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-bone/40 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.15em] transition-colors hover:border-bone"
+                    >
+                      Instagram <Arrow />
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="border-t border-line bg-shuuk px-5 py-20 text-ink md:px-8 md:py-28">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
+          <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl">
+            Dein Name
+            <br />
+            hier?
+          </h2>
+          <div className="max-w-sm">
+            <p className="text-lg text-ink/80">
+              Wir suchen neue Stimmen. Schick uns deine Demo an {site.email}.
+            </p>
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent("Demo für Shuukland Records")}`}
+              className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-bone transition-colors hover:bg-bone hover:text-ink"
+            >
+              Demo einreichen <Arrow dir="right" className="text-base" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
