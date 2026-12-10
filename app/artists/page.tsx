@@ -4,6 +4,7 @@ import { Arrow } from "../components/Arrow";
 import { SpotifyIcon } from "../components/ReleaseGrid";
 import { SectionLabel } from "../components/SectionLabel";
 import { artists, releasesFor, site } from "../lib/content";
+import { delay, reveal } from "../lib/reveal";
 
 export const metadata: Metadata = {
   title: "Artists",
@@ -15,14 +16,16 @@ export default function ArtistsPage() {
     <>
       <section className="pb-16 pt-20 md:pb-24 md:pt-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionLabel>Shuukland Records</SectionLabel>
+          <div className="animate-fade-up" style={delay(50)}>
+            <SectionLabel>Shuukland Records</SectionLabel>
+          </div>
           <div className="flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
-            <h1 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
+            <h1 style={delay(150)} className="animate-fade-up font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
               The
               <br />
               <span className="text-bone/25">Artists</span>
             </h1>
-            <p className="max-w-sm text-mute">
+            <p className="max-w-sm animate-fade-up text-mute" style={delay(300)}>
               Die Köpfe hinter den Releases auf Shuukland Records. Harte Kicks, große Hooks, volle Hallen.
             </p>
           </div>
@@ -34,7 +37,7 @@ export default function ArtistsPage() {
           {artists.map((artist, i) => {
             const own = releasesFor(artist);
             return (
-              <li key={artist.slug} className="group">
+              <li key={artist.slug} className="group" {...reveal(i * 120)}>
                 <div className="relative aspect-[4/5] overflow-hidden bg-coal">
                   <Image
                     src={artist.image}
@@ -110,12 +113,12 @@ export default function ArtistsPage() {
 
       <section className="border-t border-line bg-shuuk py-20 text-ink md:py-28">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-baseline-last md:justify-between md:px-8">
-          <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl">
+          <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl" {...reveal()}>
             Dein Name
             <br />
             hier?
           </h2>
-          <div className="max-w-sm">
+          <div className="max-w-sm" {...reveal(120)}>
             <p className="text-lg text-ink/80">
               Wir suchen neue Stimmen. Schick uns deine Demo an {site.email}.
             </p>

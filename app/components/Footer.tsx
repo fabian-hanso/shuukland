@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { site } from "../lib/content";
+import { reveal } from "../lib/reveal";
 
 export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
-        <p className="font-display text-[min(19vw,15rem)] font-bold uppercase leading-[0.75] text-coal select-none" aria-hidden="true">
+        <p className="font-display text-[min(19vw,15rem)] font-bold uppercase leading-[0.75] text-coal select-none" aria-hidden="true" {...reveal()}>
           Shuukland
         </p>
         <div className="mt-10 flex flex-col gap-6 font-mono text-xs uppercase tracking-[0.2em] text-mute md:flex-row md:items-center md:justify-between">

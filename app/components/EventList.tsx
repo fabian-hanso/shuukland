@@ -1,5 +1,6 @@
 import { Arrow } from "./Arrow";
 import type { EventItem } from "../lib/content";
+import { reveal } from "../lib/reveal";
 
 const day = new Intl.DateTimeFormat("de-DE", { day: "2-digit", timeZone: "Europe/Berlin" });
 const month = new Intl.DateTimeFormat("de-DE", { month: "short", timeZone: "Europe/Berlin" });
@@ -20,11 +21,12 @@ function parts(iso: string) {
 export function EventList({ events }: { events: EventItem[] }) {
   return (
     <ul className="border-t border-line">
-      {events.map((ev) => {
+      {events.map((ev, i) => {
         const p = parts(ev.date);
         return (
           <li
             key={`${ev.date}-${ev.title}`}
+            {...reveal(i * 90)}
             className="group relative grid grid-cols-[4.5rem_1fr] items-center gap-x-4 gap-y-3 border-b border-line py-6 transition-colors hover:bg-coal md:grid-cols-[9rem_1fr_auto] md:px-4"
           >
             <time dateTime={ev.date} className="row-span-2 flex flex-col md:row-span-1">

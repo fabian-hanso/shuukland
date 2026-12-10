@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Release } from "../lib/content";
+import { reveal } from "../lib/reveal";
 
 function SpotifyIcon({ className = "" }: { className?: string }) {
   return (
@@ -69,7 +70,7 @@ export function ReleaseGrid({ releases }: { releases: Release[] }) {
         );
 
         return (
-          <li key={`${r.artist}-${r.title}-${i}`}>
+          <li key={`${r.artist}-${r.title}-${i}`} {...reveal(i * 110)}>
             {r.spotify ? (
               <a href={r.spotify} target="_blank" rel="noopener noreferrer" className="group block outline-none">
                 {cover}

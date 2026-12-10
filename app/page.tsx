@@ -9,6 +9,7 @@ import { SectionLabel } from "./components/SectionLabel";
 import { ReleaseGrid, SpotifyIcon } from "./components/ReleaseGrid";
 import { Waveform } from "./components/Waveform";
 import { events, gear, releases, services, site } from "./lib/content";
+import { delay, reveal } from "./lib/reveal";
 
 export default function Home() {
   const next = events.find((e) => !e.soldOut) ?? events[0];
@@ -37,10 +38,10 @@ export default function Home() {
         />
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-5 py-20 text-center md:px-8">
-          <p className="mb-10 font-mono text-xs uppercase tracking-[0.6em] text-mute md:text-sm">
+          <p className="mb-10 animate-fade-up font-mono text-xs uppercase tracking-[0.6em] text-mute md:text-sm" style={delay(100)}>
             S t u t t g a r t
           </p>
-          <h1 className="w-full max-w-5xl">
+          <h1 className="w-full max-w-5xl animate-logo-in" style={delay(250)}>
             <Image
               src="/shuukland-logo.png"
               alt="Shuukland Records"
@@ -52,10 +53,10 @@ export default function Home() {
               className="h-auto w-full drop-shadow-[0_0_40px_rgba(255,46,136,0.25)]"
             />
           </h1>
-          <p className="mt-10 max-w-xl text-balance text-lg text-bone/80 md:text-xl">
+          <p className="mt-10 max-w-xl animate-fade-up text-balance text-lg text-bone/80 md:text-xl" style={delay(650)}>
             Events, Label und Studio unter einem Dach. Wir machen die Nächte und die Tracks dazu.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex animate-fade-up flex-col gap-3 sm:flex-row" style={delay(800)}>
             <a
               href="#events"
               className="rounded-full bg-bone px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-ink transition-colors hover:bg-shuuk"
@@ -98,7 +99,7 @@ export default function Home() {
       <section id="events" className="scroll-mt-(--header-h) py-24 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
-            <div>
+            <div {...reveal()}>
               <SectionLabel no="01">Veranstaltungen</SectionLabel>
               <h2 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
                 Live
@@ -106,7 +107,7 @@ export default function Home() {
                 <span className="text-bone/25">Dates</span>
               </h2>
             </div>
-            <p className="max-w-sm text-mute">
+            <p className="max-w-sm text-mute" {...reveal(120)}>
               Clubnächte, Label-Showcases und Open Airs. Tickets gibt es online. Spontane Ansagen kommen zuerst
               auf{" "}
               <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="text-bone underline decoration-shuuk underline-offset-4 hover:text-shuuk">
@@ -118,7 +119,7 @@ export default function Home() {
 
           <EventList events={events} />
 
-          <div className="mt-10 flex flex-wrap gap-6 font-mono text-xs uppercase tracking-[0.2em]">
+          <div className="mt-10 flex flex-wrap gap-6 font-mono text-xs uppercase tracking-[0.2em]" {...reveal()}>
             <a href={site.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-shuuk">
               live.shuukland.de <Arrow />
             </a>
@@ -133,7 +134,7 @@ export default function Home() {
       <section id="records" className="scroll-mt-(--header-h) border-t border-line bg-bone py-24 text-ink md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-baseline-last">
-            <div>
+            <div {...reveal()}>
               <SectionLabel no="02" tone="light">
                 Label
               </SectionLabel>
@@ -143,7 +144,7 @@ export default function Home() {
                 Records
               </h2>
             </div>
-            <div>
+            <div {...reveal(120)}>
               <p className="max-w-md text-lg text-ink/70">
                 Unser Label für harte Kicks und große Hooks. Wir veröffentlichen, was in unseren Nächten
                 funktioniert, und suchen immer nach neuen Stimmen.
@@ -160,7 +161,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-20 mb-8 flex flex-col gap-4 border-t-2 border-ink pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+          <div className="mt-20 mb-8 flex flex-col gap-4 border-t-2 border-ink pt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6" {...reveal()}>
             <h3 className="font-display text-4xl font-bold uppercase leading-none md:text-5xl">Latest Releases</h3>
             {site.spotify && (
               <a
@@ -176,7 +177,7 @@ export default function Home() {
 
           <ReleaseGrid releases={releases.slice(0, 4)} />
 
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-4">
+          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-4" {...reveal()}>
           <Link
             href="/artists"
             className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] underline decoration-shuuk decoration-2 underline-offset-4 hover:text-shuuk"
@@ -198,14 +199,16 @@ export default function Home() {
       {/* STUDIO */}
       <section id="studio" className="scroll-mt-(--header-h) border-t border-line py-24 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionLabel no="03">Recording</SectionLabel>
+          <div {...reveal()}>
+            <SectionLabel no="03">Recording</SectionLabel>
+          </div>
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
-            <h2 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
+            <h2 {...reveal()} className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
               The
               <br />
               <span className="text-bone/25">Studio</span>
             </h2>
-            <p className="max-w-sm text-mute">
+            <p className="max-w-sm text-mute" {...reveal(120)}>
               Vom ersten Take bis zum fertigen Release – mit dem Sound, für den Shuukland Records steht.
             </p>
           </div>
@@ -214,6 +217,7 @@ export default function Home() {
             {services.map((s, i) => (
               <li
                 key={s.no}
+                {...reveal(i * 90)}
                 className="group relative grid grid-cols-[3rem_1fr] items-baseline gap-x-4 gap-y-2 overflow-hidden border-b border-line py-6 transition-colors hover:bg-coal md:grid-cols-[9rem_1fr_1.2fr] md:px-4"
               >
                 <Waveform
@@ -234,7 +238,7 @@ export default function Home() {
           </ul>
 
           {gear.length > 0 && (
-            <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_2fr]">
+            <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_2fr]" {...reveal()}>
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-mute">Gear</p>
               <ul className="flex flex-wrap gap-2">
                 {gear.map((g) => (
@@ -246,7 +250,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="mt-12 flex flex-wrap items-center gap-6">
+          <div className="mt-12 flex flex-wrap items-center gap-6" {...reveal()}>
             <a
               href="#kontakt"
               className="inline-flex items-center gap-3 rounded-full bg-bone px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-ink transition-colors hover:bg-shuuk"
@@ -261,7 +265,7 @@ export default function Home() {
       {/* KONTAKT */}
       <section id="kontakt" className="scroll-mt-(--header-h) border-t border-line bg-coal py-24 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-2">
-          <div>
+          <div {...reveal()}>
             <SectionLabel no="04">Kontakt</SectionLabel>
             <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl">
               Lass uns
@@ -293,7 +297,9 @@ export default function Home() {
               </div>
             </dl>
           </div>
-          <ContactForm email={site.email} />
+          <div {...reveal(150)}>
+            <ContactForm email={site.email} />
+          </div>
         </div>
       </section>
     </>

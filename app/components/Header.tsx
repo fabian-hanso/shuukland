@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "../lib/content";
 import { Arrow } from "./Arrow";
@@ -15,6 +16,44 @@ const nav = [
 ];
 
 const EASE = "cubic-bezier(0.65,0,0.25,1)";
+
+const SECTIONS = ["events", "records", "studio", "kontakt"];
+
+// Aktiver Menüpunkt: auf der Startseite die Sektion, die gerade das obere Drittel des Bildschirms
+// erreicht hat (im Hero: keiner), auf Unterseiten die Route selbst.
+function useActiveHref() {
+  const pathname = usePathname();
+  const [section, setSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setSection(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
+  if (pathname === "/") return section ? `/#${section}` : null;
+  return nav.find((item) => item.href === pathname)?.href ?? null;
+}
 
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
@@ -56,6 +95,7 @@ function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
 // wie der Header und wird von Header-Höhe auf Vollbild aufgezogen.
 export function Header() {
   const [open, setOpen] = useState(false);
+  const active = useActiveHref();
   const close = () => setOpen(false);
 
   // Bei offenem Menü: Seite nicht scrollen, Escape schließt, ab Tablet-Breite automatisch zu
@@ -87,7 +127,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-mute transition-colors hover:text-bone"
+                aria-current={item.href === active ? "page" : undefined}
+                className={`font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
+                  item.href === active ? "text-shuuk" : "text-mute hover:text-bone"
+                }`}
               >
                 {item.label}
               </Link>
@@ -139,11 +182,20 @@ export function Header() {
                   open ? "translate-y-0 opacity-100 duration-500" : "-translate-y-3 opacity-0 duration-150"
                 }`}
               >
-                <Link href={item.href} onClick={close} className="group flex items-baseline justify-between py-4">
-                  <span className="font-display text-7xl font-bold uppercase leading-none transition-colors group-hover:text-shuuk">
+                <Link
+                  href={item.href}
+                  onClick={close}
+                  aria-current={item.href === active ? "page" : undefined}
+                  className="group flex items-baseline justify-between py-4"
+                >
+                  <span
+                    className={`font-display text-7xl font-bold uppercase leading-none transition-colors group-hover:text-shuuk ${
+                      item.href === active ? "text-shuuk" : ""
+                    }`}
+                  >
                     {item.label}
                   </span>
-                  <span className="font-mono text-xs text-mute">0{i + 1}</span>
+                  <span className={`font-mono text-xs ${item.href === active ? "text-shuuk" : "text-mute"}`}>0{i + 1}</span>
                 </Link>
               </li>
             ))}
