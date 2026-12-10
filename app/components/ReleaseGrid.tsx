@@ -1,14 +1,7 @@
 import Image from "next/image";
 import type { Release } from "../lib/content";
 import { reveal } from "../lib/reveal";
-
-function SpotifyIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
-      <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.4-2.1-10.6-1.2a.75.75 0 1 1-.3-1.46c4.6-1 8.6-.6 11.7 1.4.35.2.46.67.25 1Zm1.47-3.27a.94.94 0 0 1-1.29.3c-3.2-2-8.1-2.55-11.9-1.4a.94.94 0 1 1-.54-1.8c4.3-1.3 9.7-.67 13.4 1.6.44.27.58.85.31 1.3Zm.13-3.4C15.3 8.4 8.9 8.2 5.2 9.3a1.13 1.13 0 1 1-.65-2.16c4.25-1.3 11.3-1.04 15.75 1.6a1.13 1.13 0 0 1-1.15 1.94Z" />
-    </svg>
-  );
-}
+import { SpotifyIcon } from "./Icons";
 
 // Ersatz-Cover, solange kein echtes Cover hinterlegt ist
 function FallbackCover({ release, index }: { release: Release; index: number }) {
@@ -90,4 +83,3 @@ export function ReleaseGrid({ releases }: { releases: Release[] }) {
   );
 }
 
-export { SpotifyIcon };

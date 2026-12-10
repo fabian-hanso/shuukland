@@ -123,6 +123,31 @@ button:not(:disabled),
   animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
 }
 
+/* Footer-Logo: wächst beim Hereinscrollen dezent auf volle Größe. Bleibt dabei immer voll sichtbar
+   (keine Deckkraft-Animation), damit es auch auf iOS sicher zu sehen ist, wo die Safari-Leiste unten
+   den Footer teilweise verdeckt und die Zeitleiste nie ganz zu Ende läuft.
+   Scroll-getriebene Animation (Chrome, Safari 26+). Ohne Unterstützung steht es einfach in voller Größe da. */
+@keyframes footer-grow {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  /* Zeitleiste = Hereinscrollen des ganzen Footers; fertig, sobald er komplett sichtbar ist */
+  .footer-timeline {
+    view-timeline: --footer block;
+  }
+  .footer-grow {
+    transform-origin: 0% 50%;
+    animation: footer-grow linear both;
+    animation-timeline: --footer;
+    animation-range: entry 0% entry 60%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

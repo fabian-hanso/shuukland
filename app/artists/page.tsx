@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Arrow } from "../components/Arrow";
-import { SpotifyIcon } from "../components/ReleaseGrid";
+import { InstagramIcon, SpotifyIcon } from "../components/Icons";
 import { SectionLabel } from "../components/SectionLabel";
 import { artists, releasesFor, site } from "../lib/content";
 import { delay, reveal } from "../lib/reveal";
@@ -101,7 +101,7 @@ export default function ArtistsPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-bone/40 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.15em] transition-colors hover:border-bone"
                     >
-                      Instagram <Arrow />
+                      <InstagramIcon className="h-4 w-4" /> Instagram <Arrow />
                     </a>
                   )}
                 </div>
