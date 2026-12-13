@@ -186,7 +186,7 @@ export function Header() {
                   href={item.href}
                   onClick={close}
                   aria-current={item.href === active ? "page" : undefined}
-                  className="group flex items-baseline justify-between py-4"
+                  className="group block py-4"
                 >
                   <span
                     className={`font-display text-7xl font-bold uppercase leading-none transition-colors group-hover:text-shuuk ${
@@ -195,7 +195,6 @@ export function Header() {
                   >
                     {item.label}
                   </span>
-                  <span className={`font-mono text-xs ${item.href === active ? "text-shuuk" : "text-mute"}`}>0{i + 1}</span>
                 </Link>
               </li>
             ))}

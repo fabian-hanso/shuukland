@@ -78,18 +78,18 @@ export const services = [
   },
   {
     no: "02",
+    title: "Production",
+    text: "Von der Idee zum fertigen Track: Arrangement, Sounddesign, Co-Writing.",
+  },
+  {
+    no: "03",
     title: "Mixing",
     text: "Druckvoller, clubtauglicher Mix aus deinen Stems.",
   },
   {
-    no: "03",
+    no: "04",
     title: "Mastering",
     text: "Release-fertig für Club-Anlage und Streaming.",
-  },
-  {
-    no: "04",
-    title: "Production",
-    text: "Von der Idee zum fertigen Track: Arrangement, Sounddesign, Co-Writing.",
   },
 ];
 

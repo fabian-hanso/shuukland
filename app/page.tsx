@@ -96,7 +96,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
             <div {...reveal()}>
-              <SectionLabel no="01">Veranstaltungen</SectionLabel>
+              <SectionLabel>Veranstaltungen</SectionLabel>
               <h2 className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
                 Live
                 <br />
@@ -131,7 +131,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-baseline-last">
             <div {...reveal()}>
-              <SectionLabel no="02" tone="light">
+              <SectionLabel tone="light">
                 Label
               </SectionLabel>
               <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] sm:text-8xl md:text-[9rem]">
@@ -196,7 +196,7 @@ export default function Home() {
       <section id="studio" className="scroll-mt-(--header-h) border-t border-line py-24 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div {...reveal()}>
-            <SectionLabel no="03">Recording</SectionLabel>
+            <SectionLabel>Recording</SectionLabel>
           </div>
           <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-baseline-last md:justify-between">
             <h2 {...reveal()} className="font-display text-8xl font-bold uppercase leading-[0.8] md:text-[11rem]">
@@ -262,7 +262,7 @@ export default function Home() {
       <section id="kontakt" className="scroll-mt-(--header-h) border-t border-line bg-coal py-24 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-2">
           <div {...reveal()}>
-            <SectionLabel no="04">Kontakt</SectionLabel>
+            <SectionLabel>Kontakt</SectionLabel>
             <h2 className="font-display text-7xl font-bold uppercase leading-[0.8] md:text-9xl">
               Lass uns
               <br />
