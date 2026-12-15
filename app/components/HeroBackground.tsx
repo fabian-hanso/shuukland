@@ -33,9 +33,11 @@ export function HeroBackground({ src, poster }: { src: string; poster: string })
           }`}
         />
       )}
-      {/* Abdunkeln, damit Logo und Text lesbar bleiben */}
-      <div className="absolute inset-0 bg-ink/70" />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink" />
+      {/* Abdunkeln, damit Logo und Text lesbar bleiben. Beim Laden erst nach kurzer Zeit (Hero-Intro). */}
+      <div className="absolute inset-0 animate-hero-dim">
+        <div className="absolute inset-0 bg-ink/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink" />
+      </div>
     </div>
   );
 }

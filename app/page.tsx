@@ -23,21 +23,22 @@ export default function Home() {
       <section className="relative -mt-(--header-h) flex min-h-svh flex-col overflow-hidden pt-(--header-h)">
         <HeroBackground src={site.heroVideo.src} poster={site.heroVideo.poster} />
 
-        {/* Hintergrund: Raster + Glow */}
+        {/* Hintergrund: Raster + Glow. Erscheinen zusammen mit der Abdunklung (Hero-Intro: erst klares
+            Video, dann abdunkeln, dann Inhalt). */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.15] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+          className="pointer-events-none absolute inset-0 animate-hero-dim opacity-[0.15] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[55%] h-[60vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-shuuk/20 blur-[120px] mix-blend-screen"
+          className="pointer-events-none absolute left-1/2 top-[55%] animate-hero-dim h-[60vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-shuuk/20 blur-[120px] mix-blend-screen"
         />
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-5 py-20 text-center md:px-8">
-          <p className="mb-10 animate-fade-up font-mono text-xs uppercase tracking-[0.6em] text-mute md:text-sm" style={delay(100)}>
+          <p className="mb-10 animate-fade-up font-mono text-xs uppercase tracking-[0.6em] text-mute md:text-sm" style={delay(1100)}>
             S t u t t g a r t
           </p>
-          <h1 className="w-full max-w-5xl animate-logo-in" style={delay(250)}>
+          <h1 className="w-full max-w-5xl animate-logo-in" style={delay(1175)}>
             <Image
               src="/shuukland-logo.png"
               alt="Shuukland Records"
@@ -49,10 +50,10 @@ export default function Home() {
               className="h-auto w-full drop-shadow-[0_0_40px_rgba(255,46,136,0.25)]"
             />
           </h1>
-          <p className="mt-10 max-w-xl animate-fade-up text-balance text-lg text-bone/80 md:text-xl" style={delay(650)}>
+          <p className="mt-10 max-w-xl animate-fade-up text-balance text-lg text-bone/80 md:text-xl" style={delay(1375)}>
             Events, Label und Studio unter einem Dach. Wir machen die Nächte und die Tracks dazu.
           </p>
-          <div className="mt-10 flex animate-fade-up flex-col gap-3 sm:flex-row" style={delay(800)}>
+          <div className="mt-10 flex animate-fade-up flex-col gap-3 sm:flex-row" style={delay(1450)}>
             <a
               href="#events"
               className="rounded-full bg-bone px-7 py-4 font-display text-xl font-bold uppercase leading-none tracking-wide text-ink transition-colors hover:bg-shuuk"
@@ -72,7 +73,8 @@ export default function Home() {
         {next && (
           <a
             href="#events"
-            className="relative hidden items-center justify-center gap-3 border-t border-line bg-ink/60 md:flex px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] backdrop-blur transition-colors hover:text-shuuk"
+            style={delay(1550)}
+            className="relative hidden animate-fade-up items-center justify-center gap-3 border-t border-line bg-ink/60 md:flex px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] backdrop-blur transition-colors hover:text-shuuk"
           >
             <span className="h-2 w-2 animate-pulse-dot rounded-full bg-shuuk" />
             Next up: {next.title} · {next.city}
