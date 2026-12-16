@@ -6,7 +6,9 @@ import { useState, useSyncExternalStore } from "react";
 const noopSubscribe = () => () => {};
 
 // Selbst gehostetes Hintergrundvideo: stumm, in Schleife, ohne Bedienelemente.
-// - Das Standbild (erstes Bild des Clips) ist sofort da; das Video blendet weich ein, sobald es läuft.
+// - Das Standbild ist exakt das erste Bild des Clips (unoptimized: gleiche Pixel wie im Video). Sobald das
+//   Video läuft, wird ohne Überblendung umgeschaltet. Eine Überblendung würde Standbild und bereits
+//   laufendes Video kurz übereinanderlegen (Doppelbild).
 // - Das <video> wird erst im Browser eingefügt: So ist `muted` sicher gesetzt, bevor Autoplay startet
 //   (Voraussetzung für Autoplay auf iOS), und es gibt keine Hydration-Unterschiede.
 // - Bei "Bewegung reduzieren" bleibt es beim Standbild.
@@ -16,7 +18,7 @@ export function HeroBackground({ src, poster }: { src: string; poster: string })
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <Image src={poster} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
+      <Image src={poster} alt="" fill unoptimized loading="eager" fetchPriority="high" className="object-cover" />
       {mounted && (
         <video
           src={src}
@@ -28,7 +30,7 @@ export function HeroBackground({ src, poster }: { src: string; poster: string })
           preload="auto"
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 motion-reduce:hidden ${
+          className={`absolute inset-0 h-full w-full object-cover motion-reduce:hidden ${
             playing ? "opacity-100" : "opacity-0"
           }`}
         />
